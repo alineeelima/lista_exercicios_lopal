@@ -4,10 +4,14 @@ import java.util.Scanner;
 public class Main {
     static void main() {
         Scanner entrada = new Scanner(System.in);
-        int[] valores = {1, 2, 3, 4, 5};
+        int[] valores = {8, 7, 9, 10, 6};
+        int soma = 0;
 
-        for (int i = valores.length-1; i >= 0; i--){
-            System.out.println(valores[i]);
+        for (int i = 0; i >= valores.length; i++){
+            soma += valores[i];
         }
+
+        double media = soma / valores.length;
+        System.out.println("A média das notas do vetpor é: "+media);
     }
 }
