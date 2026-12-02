@@ -5,14 +5,12 @@ public class Main {
     static void main() {
         Scanner entrada = new Scanner(System.in);
         System.out.println("Digite um número: ");
-        int num1 = entrada.nextInt();
-        System.out.println("Digite mais um número: ");
-        int num2 = entrada.nextInt();
-        int soma = somaDoisNum(num1,num2);
-        System.out.println("A soma dos dois números é igual a: "+soma);
+        int num = entrada.nextInt();
+        int dobro = dobroNum(num);
+        System.out.println("O dobro do número digitado é igual a: "+dobro);
     }
-    static int somaDoisNum(int a,int b){
-        return a + b;
+    static int dobroNum(int a){
+        return a * 2;
     }
 }
 
