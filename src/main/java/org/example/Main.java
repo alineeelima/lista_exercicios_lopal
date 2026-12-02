@@ -4,16 +4,10 @@ import java.util.Scanner;
 public class Main {
     static void main() {
         Scanner entrada = new Scanner(System.in);
-        int[] valores = {4, 7, 8, 11, 16, 20};
-        int pares = 0;
+        int[] valores = {1, 2, 3, 4, 5};
 
-        for (int i = 0; i < valores.length; i++){
-            if (valores[i] % 2 == 0){
-                pares++;
-            }
+        for (int i = valores.length-1; i >= 0; i--){
+            System.out.println(valores[i]);
         }
-        System.out.println("A quantidade de números pares é: " +pares);
-
-
     }
 }
