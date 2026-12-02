@@ -4,13 +4,14 @@ import java.util.Scanner;
 public class Main {
     static void main() {
         Scanner entrada = new Scanner(System.in);
-        System.out.println("Digite um número: ");
-        int num = entrada.nextInt();
-        int dobro = dobroNum(num);
-        System.out.println("O dobro do número digitado é igual a: "+dobro);
+        System.out.println("Digite uma temperaturaem graus Celsius: ");
+        double celsius = entrada.nextInt();
+        double f = CelsiusFahrenheit(celsius);
+        System.out.println("A temperatura em Fahrenheit é: "+f);
     }
-    static int dobroNum(int a){
-        return a * 2;
+    static double CelsiusFahrenheit(double a){
+        double f = a * 1.8 + 32;
+        return f;
     }
 }
 
