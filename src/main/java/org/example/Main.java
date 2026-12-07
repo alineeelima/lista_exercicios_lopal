@@ -2,18 +2,17 @@ package org.example;
 import java.util.Scanner;
 
 public class Main {
-    static void main() {
+    public static void main(String[] args) {
         Scanner entrada = new Scanner(System.in);
-        System.out.println("Digite um número: ");
-        int num = entrada.nextInt();
-        calcularFatorial(num);
+        System.out.println("Digite a base: ");
+        int base = entrada.nextInt();
+        System.out.println("Digite o expoente: ");
+        int expoente = entrada.nextInt();
+        calcularPotencia(base, expoente);
     }
-    static void calcularFatorial(int a){
-        int resultado = 1;
-        for (int i = 1; i <= a; i++) {
-            resultado *= i;
-        }
-        System.out.println("O resultado de "+a+"! é: "+resultado);
+    static void calcularPotencia(int a, int b){
+        int resultado = (int) Math.pow(a, b);
+        System.out.println("O resultado de "+a+" elevado a "+b+" é: "+resultado);
     }
 }
 
