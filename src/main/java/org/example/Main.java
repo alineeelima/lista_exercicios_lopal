@@ -4,17 +4,13 @@ import java.util.Scanner;
 public class Main {
     static void main(){
         Scanner entrada = new Scanner(System.in);
-        System.out.println("Digite o valor da sua compra: ");
-        double valor = entrada.nextDouble();
-        System.out.println(CalcularTotal(valor));
+        System.out.println("Digite o seu salário base: ");
+        double salarioBase = entrada.nextDouble();
+        System.out.println("Valor do bonus: R$"+CalculoBonus(salarioBase));
     }
-    public static double CalcularTotal(double valor) {
-        int LIMITE = 200;
-        double DESCONTO = 0.1;
-        int SOMA = 15;
-        if (valor > LIMITE) {
-            return valor - (valor * DESCONTO);
-        }
-        return valor + SOMA;
+    static double CalculoBonus(double salarioBase){
+        double taxaBonus = 0.2;
+        double bonus = salarioBase * taxaBonus;
+        return bonus;
     }
 }
