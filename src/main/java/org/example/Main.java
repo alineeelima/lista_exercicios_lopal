@@ -4,14 +4,17 @@ import java.util.Scanner;
 public class Main {
     static void main(){
         Scanner entrada = new Scanner(System.in);
-        System.out.println("Digite a sua idade: ");
-        int idade = entrada.nextInt();
-        System.out.println(VerificarIdade(idade));
+        System.out.println("Digite o valor da sua compra: ");
+        double valor = entrada.nextDouble();
+        System.out.println(CalcularTotal(valor));
     }
-    public static boolean VerificarIdade(int idade) {
-        if (idade >= 18) {
-            return true;
+    public static double CalcularTotal(double valor) {
+        int LIMITE = 200;
+        double DESCONTO = 0.1;
+        int SOMA = 15;
+        if (valor > LIMITE) {
+            return valor - (valor * DESCONTO);
         }
-        return false;
+        return valor + SOMA;
     }
 }
