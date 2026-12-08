@@ -7,31 +7,20 @@ public class Main {
     double[] notas = new double[5];
 
     void main() {
-        double[] turmaA = {7.5, 8.0, 6.5, 9.0};
-        System.out.println("Turma A: ");
-        Resultados(turmaA);
-        double[] turmaB = {5.0, 6.0, 7.0, 8.0};
-        System.out.println("Turma B:");
-        Resultados(turmaB);
+        System.out.println("Digite a sua renda mensal: ");
+        double renda = entrada.nextDouble();
+        System.out.println("Digite a sua idade: ");
+        int idade = entrada.nextInt();
+        System.out.println("Seu nome está limpo: ");
+        boolean nomeLimpo = entrada.hasNextBoolean();
+        System.out.println("Empréstimo aprovado: "+aprovarEmprestimo(renda, idade, nomeLimpo));
     }
 
-    public double CalculoSoma(double[] notas) {
-        double soma = 0;
-
-        for (int i = 0; i < notas.length; i++) {
-            soma += notas[i];
+    public static boolean aprovarEmprestimo(double renda, int idade, boolean nomeLimpo) {
+        if (idade >= 18 && nomeLimpo && renda >=2500) {
+            return true;
         }
-
-        return soma;
-    }
-
-    public double CalculoMedia() {
-        return CalculoSoma(notas)/ notas.length;
-    }
-
-    public void Resultados(double[] notas) {
-        System.out.println("A soma das notas é: " + CalculoSoma(notas));
-        System.out.println("A média das notas é: " + CalculoMedia());
+        return false;
     }
 }
 
