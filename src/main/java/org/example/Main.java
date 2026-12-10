@@ -1,31 +1,26 @@
 package org.example;
 import java.util.Scanner;
-import java.io.*;
 
 public class Main {
     Scanner entrada = new Scanner(System.in);
-    int idade;
 
-    void main() throws IOException {
-        lerAlunos();
+    void main(){
+        sistema();
     }
 
-    public static void lerAlunos() {
-        try (FileReader fr = new FileReader("alunos.txt");
-             BufferedReader br = new BufferedReader(fr)) {
 
-            String linha;
-
-            while ((linha = br.readLine()) != null) {
-                System.out.println(linha);
-            }
-
-        } catch (FileNotFoundException e) {
-            System.out.println("Arquivo não encontrado!");
-
-        } catch (IOException e) {
-            System.out.println("Erro ao ler o arquivo!");
+    public void sistema() {
+        System.out.println("Digite o valor da venda: ");
+        double valorVenda = entrada.nextDouble();
+        double comissao = 0;
+        if (valorVenda > 0 && valorVenda < 1000) {
+            comissao = valorVenda * 0.05;
+        } else if (valorVenda <= 5000){
+            comissao = valorVenda * 0.10;
+        } else {
+            comissao = valorVenda * 0.15;
         }
+        System.out.println("Comissão: R$" + comissao);
     }
 }
 
